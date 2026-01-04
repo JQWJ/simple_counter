@@ -8,23 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State var count = 0
+    @StateObject var ViewModel = CounterViewModel()
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("\(count)")
+            Text("\(ViewModel.count)")
                 .font(.largeTitle)
 
             HStack(spacing: 20) {
                 Button("-") {
-                    count -= 1
+                    ViewModel.decrease()
                 }
 
                 Button("+") {
-                    count += 1
+                    ViewModel.increase()
                 }
             }
-            ResetButtonView()
+            
+            Button("Reset") {
+                ViewModel.reset()
+            }// 기존 카운트의 값을 넘기는게 아닌 연결 상태를 자식으로 넘김
+            
         }
         .padding()
     }
@@ -32,6 +36,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-    ResetButtonView()
 }
 
