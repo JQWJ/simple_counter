@@ -9,32 +9,28 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject var ViewModel = CounterViewModel()
+    @State private var showDetail = false
 
     var body: some View {
-        VStack(spacing: 20) {
-            Text("\(ViewModel.count)")
-                .font(.largeTitle)
-
-            HStack(spacing: 20) {
-                Button("-") {
-                    ViewModel.decrease()
+        NavigationStack {
+            VStack(spacing: 20) {
+                Text("\(ViewModel.count)")
+                    .font(.largeTitle)
+                
+                Button("Sheet로 상세 열기") {
+                    showDetail = true
                 }
-
-                Button("+") {
-                    ViewModel.increase()
+                .sheet(isPresented: $showDetail) {
+                    DetailView().id(UUID())
+                }
+                
+                NavigationLink("상세 화면으로 이동") {
+                    DetailView(viewModel: ViewModel)
                 }
             }
-            
-            Button("Reset") {
-                ViewModel.reset()
-            }// 기존 카운트의 값을 넘기는게 아닌 연결 상태를 자식으로 넘김
-            
+            .navigationTitle("Main")
         }
-        .padding()
     }
 }
 
-#Preview {
-    ContentView()
-}
 

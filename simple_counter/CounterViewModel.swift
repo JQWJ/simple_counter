@@ -7,17 +7,26 @@
 
 import Foundation
 
-class CounterViewModel: ObservableObject {
+final class CounterViewModel: ObservableObject {
+
     @Published var count: Int = 0
     
-    func increase() {
+    init() {
+        print("🔥 CounterViewModel init")
+    }
+
+    deinit {
+        print("💀 CounterViewModel deinit")
+    }
+
+    func increment() {
         count += 1
     }
-    
-    func decrease() {
+
+    func decrement() {
         count -= 1
     }
-    
+
     func reset() {
         count = 0
     }
